@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Lección 19 – Medidas de Posición | Segundo Básico</title>
+    <meta name="description"
+        content="Guía interactiva de Medidas de Posición: cuartiles, deciles y percentiles para datos no agrupados y agrupados.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --naranja: #db6015;
+            --amarillo: #f7be00;
+            --azul: #244b5a;
+            --rojo: #993921;
+            --white: #fff;
+            --bg: #f8f6f1
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: #333;
+            overflow: hidden;
+            height: 100vh
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            position: relative
+        }
+
+        main {
+            width: 100%;
+            max-width: 960px;
+            max-height: 600px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(36, 75, 90, .18);
+            background: var(--white)
+        }
+
+        .slide {
+            display: none;
+            flex-direction: column;
+            padding: 24px 32px;
+            min-height: 560px;
+            max-height: 560px;
+            overflow-y: auto;
+            animation: fadeIn .4s ease
+        }
+
+        .slide.active {
+            display: flex
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--azul);
+            text-align: center;
+            margin-bottom: 10px
+        }
+
+        h3 {
+            margin-bottom: 8px
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--azul);
+            color: var(--white);
+            border: none;
+            font-size: 1.8rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(36, 75, 90, .25);
+            transition: all .2s
+        }
+
+        .nav-btn:hover {
+            background: var(--naranja);
+            transform: translateY(-50%) scale(1.1)
+        }
+
+        .nav-btn:disabled {
+            opacity: .3;
+            cursor: not-allowed;
+            transform: translateY(-50%)
+        }
+
+        #prev {
+            left: 8px
+        }
+
+        #next {
+            right: 8px
+        }
+
+        .step-box {
+            background: linear-gradient(135deg, rgba(36, 75, 90, .04), rgba(36, 75, 90, .1));
+            border-left: 5px solid var(--azul);
+            padding: 12px 16px;
+            border-radius: 0 12px 12px 0;
+            margin: 8px 0
+        }
+
+        .step-num {
+            font-weight: 700;
+            color: var(--azul);
+            font-size: .95rem
+        }
+
+        .concept-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            border-top: 4px solid var(--naranja);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .06);
+            transition: transform .2s
+        }
+
+        .concept-card:hover {
+            transform: translateY(-3px)
+        }
+
+        .concepts-grid {
+            display: grid;
+            gap: 14px;
+            margin: 12px 0
+        }
+
+        .math-expr {
+            background: linear-gradient(135deg, rgba(36, 75, 90, .03), rgba(36, 75, 90, .08));
+            padding: 12px 18px;
+            border-radius: 10px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            color: var(--azul);
+            margin: 8px 0
+        }
+
+        .result-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .05);
+            transition: transform .2s
+        }
+
+        .result-card:hover {
+            transform: translateY(-3px)
+        }
+
+        .result-card .label {
+            font-weight: 700;
+            color: var(--azul);
+            font-size: .95rem;
+            margin-bottom: 4px
+        }
+
+        .result-card .value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--naranja)
+        }
+
+        .sign-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .06)
+        }
+
+        .sign-table th {
+            background: var(--azul);
+            color: #fff;
+            padding: 8px 12px;
+            font-weight: 700;
+            font-size: .9rem
+        }
+
+        .sign-table td {
+            padding: 7px 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            font-size: .95rem
+        }
+
+        .sign-table tr:nth-child(even) {
+            background: rgba(36, 75, 90, .03)
+        }
+
+        .opt-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 12px 0
+        }
+
+        .opt-btn {
+            background: var(--white);
+            border: 2px solid var(--azul);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: .88rem;
+            font-weight: 600;
+            color: var(--azul);
+            cursor: pointer;
+            transition: all .2s;
+            text-align: center
+        }
+
+        .opt-btn:hover {
+            background: rgba(36, 75, 90, .06);
+            transform: scale(1.02)
+        }
+
+        .opt-btn.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724
+        }
+
+        .opt-btn.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24
+        }
+
+        .feedback {
+            min-height: 20px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: .9rem;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 8px
+        }
+
+        .feedback.ok {
+            background: #d4edda;
+            color: #155724
+        }
+
+        .feedback.err {
+            background: #f8d7da;
+            color: #721c24
+        }
+
+        .btn-i {
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .btn-i:hover {
+            background: var(--naranja)
+        }
+
+        .progress-bar {
+            display: flex;
+            gap: 4px;
+            justify-content: center;
+            padding: 6px 0;
+            background: rgba(36, 75, 90, .04)
+        }
+
+        .pdot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ccc;
+            transition: all .3s
+        }
+
+        .pdot.active {
+            background: var(--naranja);
+            transform: scale(1.3)
+        }
+
+        .hbox {
+            background: linear-gradient(135deg, rgba(247, 190, 0, .08), rgba(247, 190, 0, .18));
+            border-left: 5px solid var(--amarillo);
+            padding: 12px 16px;
+            border-radius: 0 12px 12px 0;
+            margin: 8px 0
+        }
+
+        .center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 1;
+            padding-top: 20px
+        }
+
+        .portada .center {
+            justify-content: center;
+            padding-top: 0
+        }
+
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 3px;
+            font-weight: 700;
+            color: var(--azul);
+            font-family: 'Courier New', monospace
+        }
+
+        .frac>span:first-child {
+            border-bottom: 2px solid var(--azul);
+            padding: 0 6px 2px;
+            align-self: stretch;
+            text-align: center
+        }
+
+        .frac>span:last-child {
+            padding: 2px 6px 0;
+            text-align: center
+        }
+
+        [style*="color:#fff"] .frac,
+        [style*="color: #fff"] .frac,
+        #quizQ .frac,
+        #gameQ .frac,
+        #practQ .frac,
+        .feedback .frac {
+            color: inherit
+        }
+
+        .feedback .frac>span:first-child,
+        [style*="color:#fff"] .frac>span:first-child,
+        [style*="color: #fff"] .frac>span:first-child,
+        #quizQ .frac>span:first-child,
+        #gameQ .frac>span:first-child,
+        #practQ .frac>span:first-child {
+            border-bottom-color: currentColor
+        }
+
+        .opt-btn .frac {
+            color: var(--azul)
+        }
+
+        .opt-btn .frac>span:first-child {
+            border-bottom-color: var(--azul)
+        }
+
+        .portada {
+            background: linear-gradient(145deg, rgba(36, 75, 90, .04) 0%, rgba(247, 190, 0, .08) 50%, rgba(219, 96, 21, .04) 100%)
+        }
+
+        .section-head {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--azul), #1a3a47);
+            padding: 16px 22px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(36, 75, 90, .25)
+        }
+
+        .bg-symbols {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1
+        }
+
+        .sym {
+            position: absolute;
+            font-size: 2rem;
+            opacity: .07;
+            font-weight: 800;
+            color: var(--azul);
+            animation: floatSym 8s ease-in-out infinite alternate
+        }
+
+        .sym:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s
+        }
+
+        .sym:nth-child(2) {
+            top: 20%;
+            right: 8%;
+            animation-delay: 1s
+        }
+
+        .sym:nth-child(3) {
+            bottom: 25%;
+            left: 12%;
+            animation-delay: 2s
+        }
+
+        .sym:nth-child(4) {
+            top: 50%;
+            right: 15%;
+            animation-delay: 3s
+        }
+
+        .sym:nth-child(5) {
+            bottom: 10%;
+            right: 20%;
+            animation-delay: 4s
+        }
+
+        .sym:nth-child(6) {
+            top: 35%;
+            left: 25%;
+            animation-delay: 5s
+        }
+
+        .sym:nth-child(7) {
+            bottom: 35%;
+            right: 5%;
+            animation-delay: 6s
+        }
+
+        @keyframes floatSym {
+            0% {
+                transform: translateY(0) rotate(0deg)
+            }
+
+            100% {
+                transform: translateY(-15px) rotate(8deg)
+            }
+        }
+
+        .pos-bar {
+            display: flex;
+            height: 32px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 8px 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .1)
+        }
+
+        .pos-bar div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .75rem;
+            color: #fff
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <button class="nav-btn" id="prev" onclick="go(-1)">‹</button>
+        <main id="slides">
+
+            <!-- S1: PORTADA -->
+            <div class="slide portada active">
+                <div class="bg-symbols">
+                    <div class="sym">Q₁</div>
+                    <div class="sym">D₅</div>
+                    <div class="sym">P₅₀</div>
+                    <div class="sym">📊</div>
+                    <div class="sym">Q₃</div>
+                    <div class="sym">25%</div>
+                    <div class="sym">Pₖ</div>
+                </div>
+                <div class="center" style="text-align:center;position:relative;z-index:2">
+                    <p style="font-size:1rem;font-weight:600;color:var(--naranja);letter-spacing:1px">MATEMÁTICA •
+                        SEGUNDO BÁSICO • LECCIÓN 19</p>
+                    <h1 style="font-size:2.5rem;margin:12px 0;line-height:1.2">📊 Medidas de Posición</h1>
+                    <p style="font-size:1.2rem;color:var(--azul);max-width:650px;margin:12px auto;font-weight:600">"Las
+                        medidas de posición nos permiten ubicar datos dentro de un conjunto ordenado."</p>
+                    <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;justify-content:center">
+                        <div
+                            style="background:rgba(219,96,21,.1);border:2px solid var(--naranja);padding:8px 16px;border-radius:10px;font-weight:700;color:var(--naranja)">
+                            Cuartiles</div>
+                        <div
+                            style="background:rgba(36,75,90,.08);border:2px solid var(--azul);padding:8px 16px;border-radius:10px;font-weight:700;color:var(--azul)">
+                            Deciles</div>
+                        <div
+                            style="background:rgba(153,57,33,.08);border:2px solid var(--rojo);padding:8px 16px;border-radius:10px;font-weight:700;color:var(--rojo)">
+                            Percentiles</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S2: OBJETIVOS -->
+            <div class="slide">
+                <h1>🎯 Objetivos de Aprendizaje</h1>
+                <div class="center">
+                    <div style="display:flex;flex-direction:column;gap:14px;width:85%;margin-top:20px">
+                        <div class="step-box">
+                            <div class="step-num">1. Comprender</div>
+                            <p style="margin:4px 0;font-size:1.1rem">Entender qué son los <strong>cuartiles</strong>,
+                                <strong>deciles</strong> y <strong>percentiles</strong> y para qué sirven.
+                            </p>
+                        </div>
+                        <div class="step-box" style="border-left-color:var(--naranja)">
+                            <div class="step-num" style="color:var(--naranja)">2. Calcular con datos no agrupados</div>
+                            <p style="margin:4px 0;font-size:1.1rem">Determinar la <strong>posición</strong> y el
+                                <strong>valor</strong> de cada medida en un conjunto de datos simple.
+                            </p>
+                        </div>
+                        <div class="step-box" style="border-left-color:var(--rojo)">
+                            <div class="step-num" style="color:var(--rojo)">3. Aplicar con datos agrupados</div>
+                            <p style="margin:4px 0;font-size:1.1rem">Aplicar las <strong>fórmulas</strong> para
+                                encontrar cuartiles, deciles y percentiles en tablas de frecuencias.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S3: ACTIVACIÓN -->
+            <div class="slide">
+                <h1>Activación de conocimientos previos</h1>
+                <div class="center">
+                    <div class="hbox" style="width:80%">
+                        <h3 style="color:var(--rojo)">Reflexiona sobre estas preguntas:</h3>
+                        <ul style="font-size:1.25rem;padding-left:30px">
+                            <li>¿Todos los datos de un conjunto ocupan la <strong>misma posición</strong>?</li>
+                            <li>¿Cómo podemos saber en qué <strong>parte</strong> de los datos se encuentra un valor?
+                            </li>
+                            <li>Si ordenas tus calificaciones, ¿en qué <strong>lugar</strong> quedaría cada una?</li>
+                        </ul>
+                    </div>
+                    <div style="text-align:center;margin-top:20px">
+                        <p style="color:var(--azul);font-weight:bold;font-size:1.2rem">Hoy aprenderemos a
+                            <strong>ubicar</strong> datos dentro de un conjunto ordenado.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S4: ¿QUÉ SON? -->
+            <div class="slide">
+                <h1>¿Qué son las Medidas de Posición?</h1>
+                <div class="center">
+                    <div class="step-box" style="width:85%;margin-bottom:12px">
+                        <p style="font-size:1.15rem;margin:0">Son valores que <strong>dividen</strong> un conjunto de
+                            datos <strong>ordenados</strong> en <strong>partes iguales</strong>, permitiéndonos ubicar
+                            la posición relativa de cualquier dato.</p>
+                    </div>
+                    <div style="display:flex;gap:16px;width:90%;justify-content:center;flex-wrap:wrap;margin-top:10px">
+                        <div class="concept-card" style="flex:1;min-width:160px;text-align:center">
+                            <h3 style="color:var(--naranja);font-size:1.1rem">Cuartiles</h3>
+                            <p style="font-size:3rem;margin:4px 0">4</p>
+                            <p style="font-size:.9rem;color:#666">partes iguales</p>
+                            <p style="font-size:.85rem;color:var(--naranja);font-weight:700">Q₁, Q₂, Q₃</p>
+                        </div>
+                        <div class="concept-card"
+                            style="flex:1;min-width:160px;text-align:center;border-top-color:var(--azul)">
+                            <h3 style="color:var(--azul);font-size:1.1rem">Deciles</h3>
+                            <p style="font-size:3rem;margin:4px 0">10</p>
+                            <p style="font-size:.9rem;color:#666">partes iguales</p>
+                            <p style="font-size:.85rem;color:var(--azul);font-weight:700">D₁, D₂, … D₉</p>
+                        </div>
+                        <div class="concept-card"
+                            style="flex:1;min-width:160px;text-align:center;border-top-color:var(--rojo)">
+                            <h3 style="color:var(--rojo);font-size:1.1rem">Percentiles</h3>
+                            <p style="font-size:3rem;margin:4px 0">100</p>
+                            <p style="font-size:.9rem;color:#666">partes iguales</p>
+                            <p style="font-size:.85rem;color:var(--rojo);font-weight:700">P₁, P₂, … P₉₉</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S5: CUARTILES -->
+            <div class="slide">
+                <h1>Cuartiles (Q₁, Q₂, Q₃)</h1>
+                <div class="center">
+                    <p style="text-align:center;font-size:1.05rem;margin-bottom:10px">Dividen los datos ordenados en
+                        <strong>4 partes iguales</strong>, cada una con el 25% de los datos.
+                    </p>
+                    <div style="position:relative;width:85%">
+                        <div class="pos-bar">
+                            <div style="flex:1;background:var(--naranja)">25%</div>
+                            <div style="flex:1;background:#e67e22">25%</div>
+                            <div style="flex:1;background:var(--azul)">25%</div>
+                            <div style="flex:1;background:#1a3a47">25%</div>
+                        </div>
+                        <div
+                            style="display:flex;justify-content:space-between;width:100%;font-weight:700;font-size:.85rem;color:var(--azul);margin-bottom:12px;padding:0 0">
+                            <span style="width:0;text-align:center">Min</span><span
+                                style="width:0;text-align:center">Q₁</span><span
+                                style="width:0;text-align:center">Q₂</span><span
+                                style="width:0;text-align:center">Q₃</span><span
+                                style="width:0;text-align:center">Max</span>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:14px;width:90%;flex-wrap:wrap;justify-content:center">
+                        <div class="step-box" style="flex:1;min-width:160px;margin:0">
+                            <div class="step-num">Q₁ → 25%</div>
+                            <p style="font-size:.9rem;margin:2px 0">El 25% de los datos está <strong>por debajo</strong>
+                                de Q₁.</p>
+                        </div>
+                        <div class="step-box" style="flex:1;min-width:160px;margin:0;border-left-color:var(--naranja)">
+                            <div class="step-num" style="color:var(--naranja)">Q₂ → 50%</div>
+                            <p style="font-size:.9rem;margin:2px 0">Coincide con la <strong>mediana</strong>. Divide los
+                                datos a la mitad.</p>
+                        </div>
+                        <div class="step-box" style="flex:1;min-width:160px;margin:0;border-left-color:var(--rojo)">
+                            <div class="step-num" style="color:var(--rojo)">Q₃ → 75%</div>
+                            <p style="font-size:.9rem;margin:2px 0">El 75% de los datos está <strong>por debajo</strong>
+                                de Q₃.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S6: DECILES Y PERCENTILES -->
+            <div class="slide">
+                <h1>Deciles y Percentiles</h1>
+                <div class="center">
+                    <div class="concepts-grid" style="grid-template-columns:1fr 1fr;width:90%">
+                        <div class="concept-card" style="border-top-color:var(--azul)">
+                            <h3 style="color:var(--azul)">Deciles (Dₖ)</h3>
+                            <p style="font-size:.95rem">Dividen los datos en <strong>10 partes iguales</strong>.</p>
+                            <p style="font-size:.9rem;margin-top:6px">Cada decil agrupa el <strong>10%</strong> de los
+                                datos.</p>
+                            <p style="font-size:.85rem;color:var(--azul);font-weight:700;margin-top:6px">D₁ = 10%, D₂ =
+                                20%, …, D₉ = 90%</p>
+                        </div>
+                        <div class="concept-card" style="border-top-color:var(--rojo)">
+                            <h3 style="color:var(--rojo)">Percentiles (Pₖ)</h3>
+                            <p style="font-size:.95rem">Dividen los datos en <strong>100 partes iguales</strong>.</p>
+                            <p style="font-size:.9rem;margin-top:6px">Cada percentil agrupa el <strong>1%</strong> de
+                                los datos.</p>
+                            <p style="font-size:.85rem;color:var(--rojo);font-weight:700;margin-top:6px">P₁ = 1%, P₂ =
+                                2%, …, P₉₉ = 99%</p>
+                        </div>
+                    </div>
+                    <div class="hbox" style="width:85%">
+                        <p style="margin:0;text-align:center;font-size:1.05rem"><strong>📌 Relación
+                                importante:</strong><br>
+                            <strong style="color:var(--naranja)">Q₂</strong> = <strong
+                                style="color:var(--azul)">D₅</strong> = <strong style="color:var(--rojo)">P₅₀</strong> =
+                            <strong>Mediana</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S7: DATOS NO AGRUPADOS -->
+            <div class="slide">
+                <h1>Ejemplo: Datos No Agrupados</h1>
+                <div class="center">
+                    <div class="step-box" style="width:85%">
+                        <div class="step-num">Datos desordenados:</div>
+                        <p style="font-size:1.15rem;text-align:center;margin:6px 0;font-weight:700">14, &nbsp;6,
+                            &nbsp;2, &nbsp;10, &nbsp;8, &nbsp;16, &nbsp;4, &nbsp;12</p>
+                    </div>
+                    <div class="step-box" style="width:85%;border-left-color:var(--naranja)">
+                        <div class="step-num" style="color:var(--naranja)">Primero ordenamos de menor a mayor:</div>
+                        <p style="font-size:1.15rem;text-align:center;margin:6px 0;font-weight:700;color:var(--azul)">2,
+                            &nbsp;4, &nbsp;6, &nbsp;8, &nbsp;10, &nbsp;12, &nbsp;14, &nbsp;16</p>
+                    </div>
+                    <table class="sign-table" style="max-width:550px;margin:10px auto">
+                        <thead>
+                            <tr>
+                                <th>Posición</th>
+                                <th>1</th>
+                                <th>2</th>
+                                <th>3</th>
+                                <th>4</th>
+                                <th>5</th>
+                                <th>6</th>
+                                <th>7</th>
+                                <th>8</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Dato</strong></td>
+                                <td>2</td>
+                                <td>4</td>
+                                <td>6</td>
+                                <td>8</td>
+                                <td>10</td>
+                                <td>12</td>
+                                <td>14</td>
+                                <td>16</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="text-align:center;font-size:1.1rem;font-weight:700;color:var(--azul);margin-top:8px">N = 8
+                        datos</p>
+                </div>
+            </div>
+
+            <!-- S8: CUARTILES NO AGRUPADOS -->
+            <div class="slide">
+                <div
+                    style="background:linear-gradient(135deg,var(--azul),#1a3a47);color:#fff;padding:8px 18px;border-radius:10px;text-align:center;margin-bottom:6px">
+                    <span style="font-size:1rem;font-weight:700">Datos No Agrupados – Cuartiles (Q₁, Q₂, Q₃)</span>
+                </div>
+                <table class="sign-table" style="max-width:550px;margin:4px auto;font-size:.82rem">
+                    <thead>
+                        <tr>
+                            <th>Posición</th>
+                            <th>1</th>
+                            <th style="background:var(--naranja)">2</th>
+                            <th>3</th>
+                            <th style="background:var(--naranja)">4</th>
+                            <th>5</th>
+                            <th style="background:var(--naranja)">6</th>
+                            <th>7</th>
+                            <th>8</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Dato</strong></td>
+                            <td>2</td>
+                            <td><strong style="color:var(--naranja)">4</strong></td>
+                            <td>6</td>
+                            <td><strong style="color:var(--naranja)">8</strong></td>
+                            <td>10</td>
+                            <td><strong style="color:var(--naranja)">12</strong></td>
+                            <td>14</td>
+                            <td>16</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="text-align:center;font-size:.95rem;margin:6px 0"><strong>Fórmula de posición del
+                        cuartil:</strong></p>
+                <div class="math-expr" style="padding:6px 16px;margin:2px 0;font-size:1rem">
+                    Posición Qₖ = <span class="frac"><span>k · N</span><span>4</span></span>
+                </div>
+                <p style="text-align:center;font-size:.95rem;margin:6px 0"><strong>Aplicamos con N = 8:</strong></p>
+                <div class="math-expr" style="padding:6px 16px;margin:2px 0;font-size:.9rem">
+                    <div
+                        style="display:inline-grid;grid-template-columns:auto auto auto auto auto auto auto;gap:2px 8px;align-items:center;text-align:left">
+                        <span style="text-align:right">Posición Q₁</span><span>=</span><span><span
+                                class="frac"><span>1·8</span><span>4</span></span></span><span>=</span><span><strong>2</strong></span><span>→</span><span>Q₁
+                            = <strong style="color:var(--naranja)">4</strong></span>
+                        <span style="text-align:right">Posición Q₂</span><span>=</span><span><span
+                                class="frac"><span>2·8</span><span>4</span></span></span><span>=</span><span><strong>4</strong></span><span>→</span><span>Q₂
+                            = <strong style="color:var(--naranja)">8</strong></span>
+                        <span style="text-align:right">Posición Q₃</span><span>=</span><span><span
+                                class="frac"><span>3·8</span><span>4</span></span></span><span>=</span><span><strong>6</strong></span><span>→</span><span>Q₃
+                            = <strong style="color:var(--naranja)">12</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S9: D5 Y P50 -->
+            <div class="slide">
+                <div
+                    style="background:linear-gradient(135deg,var(--azul),#1a3a47);color:#fff;padding:8px 18px;border-radius:10px;text-align:center;margin-bottom:6px">
+                    <span style="font-size:1rem;font-weight:700">Datos No Agrupados – Decil D₅ y Percentil P₅₀</span>
+                </div>
+                <table class="sign-table" style="max-width:550px;margin:4px auto;font-size:.82rem">
+                    <thead>
+                        <tr>
+                            <th>Posición</th>
+                            <th>1</th>
+                            <th>2</th>
+                            <th>3</th>
+                            <th style="background:var(--rojo)">4</th>
+                            <th>5</th>
+                            <th>6</th>
+                            <th>7</th>
+                            <th>8</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Dato</strong></td>
+                            <td>2</td>
+                            <td>4</td>
+                            <td>6</td>
+                            <td><strong style="color:var(--rojo)">8</strong></td>
+                            <td>10</td>
+                            <td>12</td>
+                            <td>14</td>
+                            <td>16</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="text-align:center;font-size:.95rem;margin:8px 0 4px"><strong>Fórmula de posición del
+                        decil:</strong></p>
+                <div class="math-expr" style="padding:4px 16px;margin:2px 0;font-size:.95rem">
+                    Posición Dₖ = <span class="frac"><span>k · N</span><span>10</span></span>
+                </div>
+                <div class="math-expr" style="padding:4px 16px;margin:2px 0;font-size:.9rem">
+                    <div
+                        style="display:inline-grid;grid-template-columns:auto auto auto auto auto auto auto;gap:2px 8px;align-items:center;text-align:left">
+                        <span style="text-align:right;color:var(--azul)">Posición D₅</span><span>=</span><span><span
+                                class="frac"><span>5·8</span><span>10</span></span></span><span>=</span><span><strong>4</strong></span><span>→</span><span>D₅
+                            = <strong style="color:var(--rojo)">8</strong></span>
+                    </div>
+                </div>
+                <p style="text-align:center;font-size:.95rem;margin:8px 0 4px"><strong>Fórmula de posición del
+                        percentil:</strong></p>
+                <div class="math-expr" style="padding:4px 16px;margin:2px 0;font-size:.95rem">
+                    Posición Pₖ = <span class="frac"><span>k · N</span><span>100</span></span>
+                </div>
+                <div class="math-expr" style="padding:4px 16px;margin:2px 0;font-size:.9rem">
+                    <div
+                        style="display:inline-grid;grid-template-columns:auto auto auto auto auto auto auto;gap:2px 8px;align-items:center;text-align:left">
+                        <span style="text-align:right;color:var(--rojo)">Posición P₅₀</span><span>=</span><span><span
+                                class="frac"><span>50·8</span><span>100</span></span></span><span>=</span><span><strong>4</strong></span><span>→</span><span>P₅₀
+                            = <strong style="color:var(--rojo)">8</strong></span>
+                    </div>
+                </div>
+                <div class="hbox" style="margin:6px 0;">
+                    <p style="margin:0;text-align:center;font-size:1.05rem">📌 Confirmamos: <strong
+                            style="color:var(--naranja)">Q₂ = 8</strong> = <strong style="color:var(--azul)">D₅ =
+                            8</strong> = <strong style="color:var(--rojo)">P₅₀ = 8</strong> = <strong>Mediana</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- S10: RESUMEN NO AGRUPADOS -->
+            <div class="slide">
+                <h1>Resumen: Datos No Agrupados</h1>
+                <div class="center">
+                    <div class="hbox" style="width:85%;border-left-color:var(--azul)">
+                        <h3 style="color:var(--azul)">Fórmulas de posición:</h3>
+                        <div
+                            style="display:inline-grid;grid-template-columns:auto auto auto;gap:4px 12px;align-items:center;font-size:1rem;font-weight:700;font-family:'Courier New',monospace;color:var(--azul);margin:4px 0">
+                            <span style="text-align:right">Cuartil Qₖ:</span><span>Posición =</span><span><span
+                                    class="frac" style="font-size:.9rem"><span>k · N</span><span>4</span></span></span>
+                            <span style="text-align:right">Decil Dₖ:</span><span>Posición =</span><span><span
+                                    class="frac" style="font-size:.9rem"><span>k · N</span><span>10</span></span></span>
+                            <span style="text-align:right">Percentil Pₖ:</span><span>Posición =</span><span><span
+                                    class="frac" style="font-size:.9rem"><span>k ·
+                                        N</span><span>100</span></span></span>
+                        </div>
+                    </div>
+                    <div class="hbox" style="width:85%;border-left-color:var(--naranja);margin-top:10px">
+                        <h3 style="color:var(--naranja)">Resultados de nuestro ejemplo (N = 8):</h3>
+                        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:8px 0">
+                            <div class="result-card" style="flex:1;min-width:100px;border-color:var(--naranja)">
+                                <div class="label">Q₁</div>
+                                <div class="value" style="font-size:1.8rem">4</div>
+                                <p style="font-size:.8rem;color:#666;margin:2px 0">25%</p>
+                            </div>
+                            <div class="result-card" style="flex:1;min-width:100px;border-color:var(--naranja)">
+                                <div class="label">Q₂</div>
+                                <div class="value" style="font-size:1.8rem">8</div>
+                                <p style="font-size:.8rem;color:#666;margin:2px 0">50%</p>
+                            </div>
+                            <div class="result-card" style="flex:1;min-width:100px;border-color:var(--naranja)">
+                                <div class="label">Q₃</div>
+                                <div class="value" style="font-size:1.8rem">12</div>
+                                <p style="font-size:.8rem;color:#666;margin:2px 0">75%</p>
+                            </div>
+                        </div>
+                        <p style="text-align:center;font-size:1rem;margin:6px 0 0;font-weight:700">📌 <strong
+                                style="color:var(--naranja)">Q₂</strong> = <strong style="color:var(--azul)">D₅</strong>
+                            = <strong style="color:var(--rojo)">P₅₀</strong> = <strong>8</strong> = Mediana</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S11: TRANSICIÓN -->
+            <div class="slide portada">
+                <div class="bg-symbols">
+                    <div class="sym">∑</div>
+                    <div class="sym">fᵢ</div>
+                    <div class="sym">Fᵢ</div>
+                    <div class="sym">📊</div>
+                    <div class="sym">Qₖ</div>
+                    <div class="sym">Dₖ</div>
+                    <div class="sym">Pₖ</div>
+                </div>
+                <div class="center" style="text-align:center;position:relative;z-index:2">
+                    <h1 class="section-head" style="font-size:2rem;padding:25px 40px">📊 Datos Agrupados</h1>
+                    <p style="font-size:1.4rem;color:var(--azul);font-weight:600;margin:25px 0">"Ahora veremos cómo
+                        calcular estas medidas cuando los datos están agrupados en intervalos."</p>
+                    <div class="hbox"
+                        style="border-radius:10px;border-left:none;border-top:5px solid var(--amarillo);max-width:550px;background:rgba(255,255,255,.9)">
+                        <p style="margin:0;font-size:1.1rem">Usaremos la <strong>frecuencia acumulada (Fᵢ)</strong> para
+                            encontrar el intervalo correcto, y luego aplicaremos la <strong>fórmula</strong> para el
+                            valor exacto.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S12: TABLA AGRUPADOS -->
+            <div class="slide">
+                <h1>Tabla de Datos Agrupados</h1>
+                <p style="text-align:center;font-size:1.05rem">Trabajaremos con la siguiente tabla de frecuencias:</p>
+                <table class="sign-table" style="max-width:500px;margin:12px auto">
+                    <thead>
+                        <tr>
+                            <th>Intervalo</th>
+                            <th>Frecuencia (fᵢ)</th>
+                            <th>Frec. acumulada (Fᵢ)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>[10 – 20)</td>
+                            <td>3</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>[20 – 30)</td>
+                            <td>5</td>
+                            <td>8</td>
+                        </tr>
+                        <tr>
+                            <td>[30 – 40)</td>
+                            <td>8</td>
+                            <td>16</td>
+                        </tr>
+                        <tr>
+                            <td>[40 – 50)</td>
+                            <td>10</td>
+                            <td>26</td>
+                        </tr>
+                        <tr>
+                            <td>[50 – 60)</td>
+                            <td>7</td>
+                            <td>33</td>
+                        </tr>
+                        <tr>
+                            <td>[60 – 70)</td>
+                            <td>4</td>
+                            <td>37</td>
+                        </tr>
+                        <tr style="background:rgba(247,190,0,.15);font-weight:700">
+                            <td>Total</td>
+                            <td>N = 37</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="hbox">
+                    <div style="margin:0;font-size:.95rem">
+                        <p style="margin:0"><strong>📌 Nota:</strong></p>
+                        <p style="margin:3px 0 0">• La <strong>frecuencia acumulada</strong> (Fᵢ) nos ayuda a ubicar el
+                            intervalo donde cae cada medida.</p>
+                        <p style="margin:3px 0 0">• La <strong>amplitud</strong> de cada intervalo es <strong>A =
+                                10</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S13: CUARTIL Q1 AGRUPADO -->
+            <div class="slide">
+                <div
+                    style="background:linear-gradient(135deg,var(--azul),#1a3a47);color:#fff;padding:8px 18px;border-radius:10px;text-align:center;margin-bottom:6px">
+                    <span style="font-size:1rem;font-weight:700">Datos Agrupados – Cuartil Q₁</span>
+                </div>
+                <!-- Table with color coding -->
+                <table class="sign-table" style="max-width:420px;margin:4px auto;font-size:.82rem">
+                    <thead>
+                        <tr>
+                            <th>Intervalo</th>
+                            <th>fᵢ</th>
+                            <th>Fᵢ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>[10 – 20)</td>
+                            <td>3</td>
+                            <td>3</td>
+                        </tr>
+                        <tr style="background:rgba(39,174,96,.08)">
+                            <td>[20 – 30)</td>
+                            <td>5</td>
+                            <td><strong style="color:#27ae60">8</strong> <span style="font-size:.7rem;color:#27ae60">←
+                                    Fᵢ₋₁</span></td>
+                        </tr>
+                        <tr style="outline:3px solid var(--naranja);outline-offset:-1px;background:rgba(219,96,21,.06)">
+                            <td><strong style="color:var(--naranja)">[30 – 40) ◄</strong> <span
+                                    style="font-size:.7rem">Lᵢ=<strong style="color:var(--naranja)">30</strong></span>
+                            </td>
+                            <td><strong style="color:#2980b9">8</strong> <span style="font-size:.7rem;color:#2980b9">←
+                                    fᵢ</span></td>
+                            <td>16</td>
+                        </tr>
+                        <tr>
+                            <td>[40 – 50)</td>
+                            <td>10</td>
+                            <td>26</td>
+                        </tr>
+                        <tr>
+                            <td>[50 – 60)</td>
+                            <td>7</td>
+                            <td>33</td>
+                        </tr>
+                        <tr>
+                            <td>[60 – 70)</td>
+                            <td>4</td>
+                            <td>37</td>
+                        </tr>
+                        <tr style="background:rgba(247,190,0,.15);font-weight:700">
+                            <td>Total</td>
+                            <td><strong style="color:#8e44ad">37</strong> <span style="font-size:.7rem;color:#8e44ad">←
+                                    N</span></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Step 1 -->
+                <p style="text-align:center;font-size:.9rem;margin:4px 0 2px"><strong>El primer paso es encontrar el
+                        intervalo de Q₁:</strong></p>
+                <p style="text-align:center;font-size:.85rem;margin:2px 0 4px">Posición = <span class="frac"
+                        style="font-size:.8rem"><span><strong
+                                style="color:#8e44ad">N</strong></span><span>4</span></span> = <span class="frac"
+                        style="font-size:.8rem"><span><strong
+                                style="color:#8e44ad">37</strong></span><span>4</span></span> = <strong>9.25</strong>.
+                    Buscamos la primera clase con Fᵢ ≥ 9.25 → <strong style="color:var(--naranja)">[30–40)</strong></p>
+                <!-- Step 2 -->
+                <p style="text-align:center;font-size:.9rem;margin:4px 0 2px"><strong>Después tomamos los datos de la
+                        tabla que necesitaremos:</strong></p>
+                <p style="text-align:center;font-size:.85rem;margin:2px 0 4px"><strong style="color:var(--naranja)">Lᵢ =
+                        30</strong> &nbsp;&nbsp; <strong style="color:#2980b9">fᵢ = 8</strong> &nbsp;&nbsp; <strong
+                        style="color:#27ae60">Fᵢ₋₁ = 8</strong> &nbsp;&nbsp; <strong style="color:#8e44ad">N =
+                        37</strong> &nbsp;&nbsp; A = 10</p>
+                <!-- Step 3 -->
+                <p style="text-align:center;font-size:.9rem;margin:2px 0 4px"><strong>Ahora aplicamos la
+                        fórmula:</strong></p>
+                <div class="math-expr"
+                    style="margin:2px 0;padding:4px 12px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:.88rem;flex-wrap:wrap">
+                    Q₁ = <strong style="color:var(--naranja)">Lᵢ</strong> + <span class="frac"><span><span
+                                class="frac"><span>k·<strong
+                                        style="color:#8e44ad">N</strong></span><span>4</span></span> − <strong
+                                style="color:#27ae60">Fᵢ₋₁</strong></span><span><strong
+                                style="color:#2980b9">fᵢ</strong></span></span> · A
+                </div>
+                <div class="math-expr" style="padding:4px 16px;margin:2px 0;font-size:.88rem">
+                    <div
+                        style="display:inline-grid;grid-template-columns:auto auto auto;gap:2px 8px;align-items:center;text-align:left">
+                        <span style="text-align:right">Q₁</span><span>=</span><span><strong
+                                style="color:var(--naranja)">30</strong> + <span
+                                class="frac"><span><strong>9.25</strong> − <strong
+                                        style="color:#27ae60">8</strong></span><span><strong
+                                        style="color:#2980b9">8</strong></span></span> · 10</span>
+                        <span></span><span>=</span><span><strong style="color:var(--naranja)">30</strong> + <span
+                                class="frac"><span>1.25</span><span>8</span></span> · 10</span>
+                        <span></span><span>=</span><span><strong style="color:var(--naranja)">30</strong> +
+                            1.5625</span>
+                        <span></span><span>=</span><span><strong
+                                style="color:var(--rojo);font-size:1.15rem">31.56</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S14: DECIL D3 AGRUPADO -->
+            <div class="slide">
+                <div
+                    style="background:linear-gradient(135deg,var(--azul),#1a3a47);color:#fff;padding:8px 18px;border-radius:10px;text-align:center;margin-bottom:6px">
+                    <span style="font-size:1rem;font-weight:700">Datos Agrupados – Decil D₃</span>
+                </div>
+                <table class="sign-table" style="max-width:420px;margin:4px auto;font-size:.82rem">
+                    <thead>
+                        <tr>
+                            <th>Intervalo</th>
+                            <th>fᵢ</th>
+                            <th>Fᵢ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>[10 – 20)</td>
+                            <td>3</td>
+                            <td>3</td>
+                        </tr>
+                        <tr style="background:rgba(39,174,96,.08)">
+                            <td>[20 – 30)</td>
+                            <td>5</td>
+                            <td><strong style="color:#27ae60">8</strong> <span style="font-size:.7rem;color:#27ae60">←
+                                    Fᵢ₋₁</span></td>
+                        </tr>
+                        <tr style="outline:3px solid var(--naranja);outline-offset:-1px;background:rgba(219,96,21,.06)">
+                            <td><strong style="color:var(--naranja)">[30 – 40) ◄</strong> <span
+                                    style="font-size:.7rem">Lᵢ=<strong style="color:var(--naranja)">30</strong></span>
+                            </td>
+                            <td><strong style="color:#2980b9">8</strong> <span style="font-size:.7rem;color:#2980b9">←
+                                    fᵢ</span></td>
+                            <td>16</td>
+                        </tr>
+                        <tr>
+                            <td>[40 – 50)</td>
+                            <td>10</td>
+                            <td>26</td>
+                        </tr>
+                        <tr>
+                            <td>[50 – 60)</td>
+                            <td>7</td>
+                            <td>33</td>
+                        </tr>
+                        <tr>
+                            <td>[60 – 70)</td>
+                            <td>4</td>
+                            <td>37</td>
+                        </tr>
+                        <tr style="background:rgba(247,190,0,.15);font-weight:700">
+                            <td>Total</td>
+                            <td><strong style="color:#8e44ad">37</strong> <span style="font-size:.7rem;color:#8e44ad">←
+                                    N</span></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="text-align:center;font-size:.9rem;margin:4px 0 2px"><strong>El primer paso es encontrar el
+                        intervalo de D₃:</strong></p>
+                <p style="text-align:center;font-size:.85rem;margin:2px 0 4px">Posición = <span class="frac"
+                        style="font-size:.8rem"><span>3·<strong
+                                style="color:#8e44ad">37</strong></span><span>10</span></span> = <strong>11.1</strong>.
+                    Buscamos Fᵢ ≥ 11.1 → <strong style="color:var(--naranja)">[30–40)</strong></p>
+                <p style="text-align:center;font-size:.9rem;margin:4px 0 2px"><strong>Tomamos los datos:</strong></p>
+                <p style="text-align:center;font-size:.85rem;margin:2px 0 4px"><strong style="color:var(--naranja)">Lᵢ =
+                        30</strong> &nbsp;&nbsp; <strong style="color:#2980b9">fᵢ = 8</strong> &nbsp;&nbsp; <strong
+                        style="color:#27ae60">Fᵢ₋₁ = 8</strong> &nbsp;&nbsp; A = 10</p>
+                <p style="text-align:center;font-size:.9rem;margin:2px 0 4px"><strong>Ahora aplicamos la
+                        fórmula:</strong></p>
+                <div class="math-expr"
+                    style="margin:2px 0;padding:4px 12px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:.88rem;flex-wrap:wrap">
+                    Dₖ = <strong style="color:var(--naranja)">Lᵢ</strong> + <span class="frac"><span><span
+                                class="frac"><span>k·<strong
+                                        style="color:#8e44ad">N</strong></span><span>10</span></span> − <strong
+                                style="color:#27ae60">Fᵢ₋₁</strong></span><span><strong
+                                style="color:#2980b9">fᵢ</strong></span></span> · A
+                </div>
+                <div class="math-expr" style="padding:4px 16px;margin:2px 0;font-size:.88rem">
+                    <div
+                        style="display:inline-grid;grid-template-columns:auto auto auto;gap:2px 8px;align-items:center;text-align:left">
+                        <span style="text-align:right">D₃</span><span>=</span><span><strong
+                                style="color:var(--naranja)">30</strong> + <span
+                                class="frac"><span><strong>11.1</strong> − <strong
+                                        style="color:#27ae60">8</strong></span><span><strong
+                                        style="color:#2980b9">8</strong></span></span> · 10</span>
+                        <span></span><span>=</span><span><strong style="color:var(--naranja)">30</strong> + <span
+                                class="frac"><span>3.1</span><span>8</span></span> · 10</span>
+                        <span></span><span>=</span><span><strong style="color:var(--naranja)">30</strong> + 3.875</span>
+                        <span></span><span>=</span><span><strong
+                                style="color:var(--rojo);font-size:1.15rem">33.88</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S15: PERCENTIL P60 AGRUPADO -->
+            <div class="slide">
+                <div
+                    style="background:linear-gradient(135deg,var(--azul),#1a3a47);color:#fff;padding:8px 18px;border-radius:10px;text-align:center;margin-bottom:6px">
+                    <span style="font-size:1rem;font-weight:700">Datos Agrupados – Percentil P₆₀</span>
+                </div>
+                <table class="sign-table" style="max-width:420px;margin:4px auto;font-size:.82rem">
+                    <thead>
+                        <tr>
+                            <th>Intervalo</th>
+                            <th>fᵢ</th>
+                            <th>Fᵢ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>[10 – 20)</td>
+                            <td>3</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>[20 – 30)</td>
+                            <td>5</td>
+                            <td>8</td>
+                        </tr>
+                        <tr style="background:rgba(39,174,96,.08)">
+                            <td>[30 – 40)</td>
+                            <td>8</td>
+                            <td><strong style="color:#27ae60">16</strong> <span style="font-size:.7rem;color:#27ae60">←
+                                    Fᵢ₋₁</span></td>
+                        </tr>
+                        <tr style="outline:3px solid var(--naranja);outline-offset:-1px;background:rgba(219,96,21,.06)">
+                            <td><strong style="color:var(--naranja)">[40 – 50) ◄</strong> <span
+                                    style="font-size:.7rem">Lᵢ=<strong style="color:var(--naranja)">40</strong></span>
+                            </td>
+                            <td><strong style="color:#2980b9">10</strong> <span style="font-size:.7rem;color:#2980b9">←
+                                    fᵢ</span></td>
+                            <td>26</td>
+                        </tr>
+                        <tr>
+                            <td>[50 – 60)</td>
+                            <td>7</td>
+                            <td>33</td>
+                        </tr>
+                        <tr>
+                            <td>[60 – 70)</td>
+                            <td>4</td>
+                            <td>37</td>
+                        </tr>
+                        <tr style="background:rgba(247,190,0,.15);font-weight:700">
+                            <td>Total</td>
+                            <td><strong style="color:#8e44ad">37</strong> <span style="font-size:.7rem;color:#8e44ad">←
+                                    N</span></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="text-align:center;font-size:.9rem;margin:4px 0 2px"><strong>El primer paso es encontrar el
+                        intervalo de P₆₀:</strong></p>
+                <p style="text-align:center;font-size:.85rem;margin:2px 0 4px">Posición = <span class="frac"
+                        style="font-size:.8rem"><span>60·<strong
+                                style="color:#8e44ad">37</strong></span><span>100</span></span> = <strong>22.2</strong>.
+                    Buscamos Fᵢ ≥ 22.2 → <strong style="color:var(--naranja)">[40–50)</strong></p>
+                <p style="text-align:center;font-size:.9rem;margin:4px 0 2px"><strong>Tomamos los datos:</strong></p>
+                <p style="text-align:center;font-size:.85rem;margin:2px 0 4px"><strong style="color:var(--naranja)">Lᵢ =
+                        40</strong> &nbsp;&nbsp; <strong style="color:#2980b9">fᵢ = 10</strong> &nbsp;&nbsp; <strong
+                        style="color:#27ae60">Fᵢ₋₁ = 16</strong> &nbsp;&nbsp; A = 10</p>
+                <p style="text-align:center;font-size:.9rem;margin:2px 0 4px"><strong>Ahora aplicamos la
+                        fórmula:</strong></p>
+                <div class="math-expr"
+                    style="margin:2px 0;padding:4px 12px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:.88rem;flex-wrap:wrap">
+                    Pₖ = <strong style="color:var(--naranja)">Lᵢ</strong> + <span class="frac"><span><span
+                                class="frac"><span>k·<strong
+                                        style="color:#8e44ad">N</strong></span><span>100</span></span> − <strong
+                                style="color:#27ae60">Fᵢ₋₁</strong></span><span><strong
+                                style="color:#2980b9">fᵢ</strong></span></span> · A
+                </div>
+                <div class="math-expr" style="padding:4px 16px;margin:2px 0;font-size:.88rem">
+                    <div
+                        style="display:inline-grid;grid-template-columns:auto auto auto;gap:2px 8px;align-items:center;text-align:left">
+                        <span style="text-align:right">P₆₀</span><span>=</span><span><strong
+                                style="color:var(--naranja)">40</strong> + <span
+                                class="frac"><span><strong>22.2</strong> − <strong
+                                        style="color:#27ae60">16</strong></span><span><strong
+                                        style="color:#2980b9">10</strong></span></span> · 10</span>
+                        <span></span><span>=</span><span><strong style="color:var(--naranja)">40</strong> + <span
+                                class="frac"><span>6.2</span><span>10</span></span> · 10</span>
+                        <span></span><span>=</span><span><strong style="color:var(--naranja)">40</strong> + 6.2</span>
+                        <span></span><span>=</span><span><strong
+                                style="color:var(--rojo);font-size:1.15rem">46.2</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S16: INTERPRETACIÓN -->
+            <div class="slide">
+                <h1>Interpretación de Resultados</h1>
+                <div class="center">
+                    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:15px 0;width:90%">
+                        <div class="result-card" style="flex:1;min-width:150px;border-color:var(--naranja)">
+                            <div class="label">Q₁ = 31.56</div>
+                            <div style="font-size:1rem;font-weight:700;color:var(--naranja);margin:6px 0">25% de los
+                                datos</div>
+                            <p style="font-size:.85rem;color:#666;margin:0">está por debajo de 31.56</p>
+                        </div>
+                        <div class="result-card" style="flex:1;min-width:150px;border-color:var(--azul)">
+                            <div class="label">D₃ = 33.88</div>
+                            <div style="font-size:1rem;font-weight:700;color:var(--azul);margin:6px 0">30% de los datos
+                            </div>
+                            <p style="font-size:.85rem;color:#666;margin:0">está por debajo de 33.88</p>
+                        </div>
+                        <div class="result-card" style="flex:1;min-width:150px;border-color:var(--rojo)">
+                            <div class="label">P₆₀ = 46.2</div>
+                            <div style="font-size:1rem;font-weight:700;color:var(--rojo);margin:6px 0">60% de los datos
+                            </div>
+                            <p style="font-size:.85rem;color:#666;margin:0">está por debajo de 46.2</p>
+                        </div>
+                    </div>
+                    <div class="hbox" style="width:85%">
+                        <p style="margin:0;text-align:center;font-size:1.05rem">📌 Las medidas de posición nos permiten
+                            saber <strong>qué porcentaje de datos</strong> queda por debajo de un valor específico.</p>
+                    </div>
+                    <div class="step-box" style="width:85%">
+                        <p style="margin:0;text-align:center;font-size:.95rem">💡 <strong>Ejemplo práctico:</strong> Si
+                            tu nota está en el <strong>P₈₀</strong>, significa que superaste al <strong>80%</strong> de
+                            tus compañeros.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S17: QUIZ COMPRENSIÓN -->
+            <div class="slide">
+                <h1>🎯 Actividad: Comprensión</h1>
+                <p style="text-align:center;font-size:1rem">Responde las siguientes preguntas sobre lo aprendido:</p>
+                <div id="quizArea" style="max-width:600px;margin:0 auto">
+                    <div class="math-expr"
+                        style="background:var(--azul);color:#fff;padding:12px;border-radius:10px;font-size:1.1rem"
+                        id="quizQ"></div>
+                    <div class="opt-grid" id="quizOpts"></div>
+                    <div id="quizFb" class="feedback"></div>
+                    <div style="display:flex;justify-content:center;gap:10px;margin-top:10px">
+                        <button class="btn-i" onclick="retryQuiz()" style="display:none" id="quizRetry">🔄
+                            Reintentar</button>
+                        <button class="btn-i" onclick="nextQuiz()" style="display:none" id="quizNext">Siguiente
+                            →</button>
+                    </div>
+                    <p style="text-align:center;font-weight:bold;color:var(--azul);margin-top:8px" id="quizScore">
+                        Pregunta 1 de 6</p>
+                </div>
+            </div>
+
+            <!-- S18: JUEGO -->
+            <div class="slide">
+                <h1>🎮 Encuentra la posición correcta</h1>
+                <p style="text-align:center;font-size:1rem">Selecciona la respuesta correcta para cada pregunta:</p>
+                <div id="gameArea" style="max-width:600px;margin:0 auto">
+                    <div class="math-expr"
+                        style="background:var(--azul);color:#fff;padding:12px;border-radius:10px;font-size:1.05rem"
+                        id="gameQ"></div>
+                    <div class="opt-grid" id="gameOpts"></div>
+                    <div id="gameFb" class="feedback"></div>
+                    <div style="display:flex;justify-content:center;gap:10px;margin-top:10px">
+                        <button class="btn-i" onclick="nextGame()" style="display:none" id="gameNext">Siguiente
+                            →</button>
+                    </div>
+                    <p style="text-align:center;font-weight:bold;color:var(--azul);margin-top:8px" id="gameScore">
+                        Pregunta 1 de 6</p>
+                </div>
+            </div>
+
+            <!-- S19: PRÁCTICA -->
+            <div class="slide">
+                <h1>📊 Aplicación Práctica</h1>
+                <p style="text-align:center;font-size:.95rem">Usa la siguiente tabla para responder:</p>
+                <table class="sign-table" style="max-width:500px;margin:6px auto;font-size:.88rem">
+                    <thead>
+                        <tr>
+                            <th>Intervalo</th>
+                            <th>fᵢ</th>
+                            <th>Fᵢ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>[15–20)</td>
+                            <td>4</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>[20–25)</td>
+                            <td>9</td>
+                            <td>13</td>
+                        </tr>
+                        <tr>
+                            <td>[25–30)</td>
+                            <td>12</td>
+                            <td>25</td>
+                        </tr>
+                        <tr>
+                            <td>[30–35)</td>
+                            <td>7</td>
+                            <td>32</td>
+                        </tr>
+                        <tr>
+                            <td>[35–40)</td>
+                            <td>3</td>
+                            <td>35</td>
+                        </tr>
+                        <tr style="background:rgba(247,190,0,.15);font-weight:700">
+                            <td>Total</td>
+                            <td>N = 35</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div id="practiceArea" style="max-width:600px;margin:0 auto">
+                    <div class="math-expr"
+                        style="background:var(--azul);color:#fff;padding:10px;border-radius:10px;font-size:1rem"
+                        id="practQ"></div>
+                    <div class="opt-grid" id="practOpts"></div>
+                    <div id="practFb" class="feedback"></div>
+                    <div style="display:flex;justify-content:center;margin-top:8px">
+                        <button class="btn-i" onclick="nextPract()" style="display:none" id="practNext">Siguiente
+                            →</button>
+                    </div>
+                    <p style="text-align:center;font-weight:bold;color:var(--azul);margin-top:6px" id="practScore">
+                        Pregunta 1 de 4</p>
+                </div>
+            </div>
+
+            <!-- S20: REFUERZO -->
+            <div class="slide">
+                <h1>🔁 Refuerzo del Aprendizaje</h1>
+                <div class="concepts-grid" style="grid-template-columns:1fr 1fr">
+                    <div class="concept-card">
+                        <h3>Cuartiles (Qₖ)</h3>
+                        <p><strong>No agrupados:</strong> Posición = <span class="frac"
+                                style="font-size:.85rem"><span>k·N</span><span>4</span></span><br><strong>Agrupados:</strong>
+                            Qₖ = Lᵢ + <span class="frac" style="font-size:.8rem"><span><span class="frac"
+                                        style="font-size:.75rem"><span>k·N</span><span>4</span></span> −
+                                    Fᵢ₋₁</span><span>fᵢ</span></span> · A</p>
+                    </div>
+                    <div class="concept-card" style="border-top-color:var(--azul)">
+                        <h3 style="color:var(--azul)">Deciles (Dₖ)</h3>
+                        <p><strong>No agrupados:</strong> Posición = <span class="frac"
+                                style="font-size:.85rem"><span>k·N</span><span>10</span></span><br><strong>Agrupados:</strong>
+                            Dₖ = Lᵢ + <span class="frac" style="font-size:.8rem"><span><span class="frac"
+                                        style="font-size:.75rem"><span>k·N</span><span>10</span></span> −
+                                    Fᵢ₋₁</span><span>fᵢ</span></span> · A</p>
+                    </div>
+                    <div class="concept-card" style="border-top-color:var(--rojo)">
+                        <h3 style="color:var(--rojo)">Percentiles (Pₖ)</h3>
+                        <p><strong>No agrupados:</strong> Posición = <span class="frac"
+                                style="font-size:.85rem"><span>k·N</span><span>100</span></span><br><strong>Agrupados:</strong>
+                            Pₖ = Lᵢ + <span class="frac" style="font-size:.8rem"><span><span class="frac"
+                                        style="font-size:.75rem"><span>k·N</span><span>100</span></span> −
+                                    Fᵢ₋₁</span><span>fᵢ</span></span> · A</p>
+                    </div>
+                    <div class="concept-card" style="border-top-color:#28a745">
+                        <h3 style="color:#28a745">📌 Recuerda</h3>
+                        <p><strong>Q₂ = D₅ = P₅₀ = Mediana</strong>.<br>Siempre <strong>ordena los datos</strong> antes
+                            de calcular y <strong>ubica el intervalo</strong> correcto con Fᵢ.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S21: METACOGNICIÓN -->
+            <div class="slide">
+                <h1>🧠 Metacognición</h1>
+                <div class="center">
+                    <div class="hbox" style="width:80%;border-left-color:var(--azul)">
+                        <h3 style="color:var(--azul)">Reflexiona sobre tu aprendizaje:</h3>
+                        <ul style="font-size:1.2rem;line-height:2;padding-left:30px">
+                            <li>¿Qué medida de posición fue más fácil de calcular?</li>
+                            <li>¿Cuál fórmula necesito practicar más?</li>
+                            <li>¿Cómo identifico el intervalo correcto en datos agrupados?</li>
+                            <li>¿En qué situaciones usaría los percentiles?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S22: CIERRE -->
+            <div class="slide portada">
+                <div class="bg-symbols">
+                    <div class="sym">⭐</div>
+                    <div class="sym">📊</div>
+                    <div class="sym">✓</div>
+                    <div class="sym">🎯</div>
+                    <div class="sym">Q₁</div>
+                    <div class="sym">D₅</div>
+                    <div class="sym">P₅₀</div>
+                </div>
+                <div class="center" style="text-align:center;position:relative;z-index:2">
+                    <h1 style="font-size:2.5rem;font-weight:800">⭐ ¡Excelente trabajo!</h1>
+                    <p style="font-size:1.3rem;color:var(--azul);font-weight:600;margin:15px 0">"¡Ahora puedes ubicar
+                        datos dentro de un conjunto ordenado usando cuartiles, deciles y percentiles!"</p>
+                    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0">
+                        <div
+                            style="background:rgba(40,167,69,.1);border:2px solid #28a745;padding:10px 18px;border-radius:10px;font-weight:600;color:#28a745">
+                            ✔ Cuartiles</div>
+                        <div
+                            style="background:rgba(40,167,69,.1);border:2px solid #28a745;padding:10px 18px;border-radius:10px;font-weight:600;color:#28a745">
+                            ✔ Deciles</div>
+                        <div
+                            style="background:rgba(40,167,69,.1);border:2px solid #28a745;padding:10px 18px;border-radius:10px;font-weight:600;color:#28a745">
+                            ✔ Percentiles</div>
+                        <div
+                            style="background:rgba(40,167,69,.1);border:2px solid #28a745;padding:10px 18px;border-radius:10px;font-weight:600;color:#28a745">
+                            ✔ Datos agrupados</div>
+                    </div>
+                    <div
+                        style="border:4px solid var(--azul);border-radius:16px;padding:24px 40px;margin-top:15px;max-width:500px;background:linear-gradient(135deg,rgba(36,75,90,.06),rgba(247,190,0,.08));box-shadow:0 6px 20px rgba(36,75,90,.15)">
+                        <p style="font-size:1.6rem;font-weight:800;color:var(--azul);margin:0 0 6px;letter-spacing:1px">
+                            COLEGIO ESCOLARIS</p>
+                        <p style="font-size:1.8rem;font-weight:800;color:var(--naranja);margin:0">¡SIGUE ADELANTE!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-bar" id="progBar"></div>
+        </main>
+        <button class="nav-btn" id="next" onclick="go(1)">›</button>
+    </div>
+    <script>
+        // ── NAVIGATION ──
+        const slides = document.querySelectorAll('.slide'); let cur = 0;
+        function go(d) { cur = Math.max(0, Math.min(slides.length - 1, cur + d)); update(); }
+        function update() { slides.forEach((s, i) => s.classList.toggle('active', i === cur)); document.getElementById('prev').disabled = cur === 0; document.getElementById('next').disabled = cur === slides.length - 1; document.querySelectorAll('.pdot').forEach((d, i) => d.classList.toggle('active', i === cur)); }
+        const pb = document.getElementById('progBar'); for (let i = 0; i < slides.length; i++) { const d = document.createElement('div'); d.className = 'pdot' + (i === 0 ? ' active' : ''); pb.appendChild(d); }
+        document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') go(1); if (e.key === 'ArrowLeft') go(-1); });
+
+        // ── HELPER: fraction HTML ──
+        function F(n, d) { return '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>'; }
+
+        // ── QUIZ: COMPRENSIÓN ──
+        const quizData = [
+            { q: '¿Qué hacen las medidas de posición?', opts: ['Suman todos los datos', 'Dividen los datos ordenados en partes iguales', 'Calculan el promedio', 'Ordenan los datos de mayor a menor'], ans: 1, fb: 'Las medidas de posición dividen un conjunto de datos ordenados en partes iguales.' },
+            { q: '¿En cuántas partes iguales dividen los cuartiles un conjunto de datos?', opts: ['2', '4', '10', '100'], ans: 1, fb: 'Los cuartiles dividen los datos en 4 partes iguales, cada una con el 25%.' },
+            { q: '¿Qué cuartil coincide con la mediana?', opts: ['Q₁', 'Q₂', 'Q₃', 'Ninguno'], ans: 1, fb: 'Q₂ divide los datos a la mitad (50%), por eso es igual a la mediana.' },
+            { q: '¿Cuál es la relación entre Q₂, D₅ y P₅₀?', opts: ['Son diferentes medidas con valores diferentes', 'Los tres son iguales y representan la mediana', 'Solo Q₂ y D₅ son iguales', 'Ninguno tiene relación'], ans: 1, fb: 'Q₂ = D₅ = P₅₀. Los tres representan el valor central (mediana).' },
+            { q: 'En datos no agrupados con N=8, ¿cuál es la posición de Q₃?', opts: ['2', '4', '6', '8'], ans: 2, fb: 'Posición de Q₃ = ' + F('3·N', '4') + ' = ' + F('3·8', '4') + ' = ' + F('24', '4') + ' = 6' },
+            { q: '¿Qué porcentaje de datos está por debajo de P₆₀?', opts: ['40%', '50%', '60%', '75%'], ans: 2, fb: 'El percentil 60 indica que el 60% de los datos está por debajo de ese valor.' }
+        ];
+        let qIdx = 0, qScore = 0, qAnswered = false;
+        function loadQuiz() {
+            const q = quizData[qIdx]; document.getElementById('quizQ').innerHTML = q.q;
+            const og = document.getElementById('quizOpts'); og.innerHTML = ''; qAnswered = false;
+            q.opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'opt-btn'; b.innerHTML = o; b.onclick = () => checkQuiz(i, b); og.appendChild(b); });
+            document.getElementById('quizFb').className = 'feedback'; document.getElementById('quizFb').innerHTML = '';
+            document.getElementById('quizNext').style.display = 'none'; document.getElementById('quizRetry').style.display = 'none';
+            document.getElementById('quizScore').textContent = 'Pregunta ' + (qIdx + 1) + ' de ' + quizData.length;
+        }
+        function checkQuiz(i, btn) {
+            if (qAnswered) return; qAnswered = true;
+            const q = quizData[qIdx]; const btns = document.querySelectorAll('#quizOpts .opt-btn'); btns.forEach(b => b.style.pointerEvents = 'none');
+            if (i === q.ans) { btn.classList.add('correct'); qScore++; document.getElementById('quizFb').className = 'feedback ok'; document.getElementById('quizFb').innerHTML = '¡Correcto! ' + q.fb; document.getElementById('quizNext').style.display = 'inline-block'; }
+            else { btn.classList.add('wrong'); btns[q.ans].classList.add('correct'); document.getElementById('quizFb').className = 'feedback err'; document.getElementById('quizFb').innerHTML = 'Incorrecto. ' + q.fb; document.getElementById('quizRetry').style.display = 'inline-block'; document.getElementById('quizNext').style.display = 'inline-block'; }
+        }
+        function retryQuiz() { loadQuiz(); }
+        function nextQuiz() { qIdx++; if (qIdx >= quizData.length) { document.getElementById('quizQ').innerHTML = '🎉 ¡Quiz completado! Aciertos: ' + qScore + '/' + quizData.length; document.getElementById('quizOpts').innerHTML = ''; document.getElementById('quizFb').className = 'feedback'; document.getElementById('quizNext').style.display = 'none'; document.getElementById('quizRetry').style.display = 'none'; document.getElementById('quizScore').textContent = 'Finalizado'; return; } loadQuiz(); }
+        loadQuiz();
+
+        // ── GAME: ENCUENTRA LA POSICIÓN ──
+        const gameData = [
+            { q: 'Si N=8, ¿cuál es la posición de Q₁?', opts: ['1', '2', '4', '8'], ans: 1, fb: 'Posición Q₁ = ' + F('N', '4') + ' = ' + F('8', '4') + ' = 2' },
+            { q: 'P₅₀ coincide con...', opts: ['Q₁', 'Q₃', 'La mediana', 'El rango'], ans: 2, fb: 'P₅₀ = Q₂ = D₅ = Mediana. Todos representan el valor central.' },
+            { q: 'Si N=37, ¿cuál es la posición de Q₁ en datos agrupados?', opts: ['8', '9.25', '10', '37'], ans: 1, fb: 'Posición = ' + F('N', '4') + ' = ' + F('37', '4') + ' = 9.25' },
+            { q: 'Si la posición es 22.2, ¿en qué intervalo cae?<br><span style="font-size:.75rem">[10–20) F\u1d62=3 &nbsp; [20–30) F\u1d62=8 &nbsp; [30–40) F\u1d62=16 &nbsp; [40–50) F\u1d62=26 &nbsp; [50–60) F\u1d62=33</span>', opts: ['[30–40)', '[40–50)', '[50–60)', '[60–70)'], ans: 1, fb: 'Buscamos el primer Fᵢ ≥ 22.2. Es 26 en el intervalo [40–50).' },
+            { q: 'D₃ nos indica que el ___% de los datos está por debajo', opts: ['25%', '30%', '40%', '50%'], ans: 1, fb: 'El decil 3 divide al 30% inferior del 70% superior.' },
+            { q: '¿Cuántos percentiles dividen un conjunto de datos?', opts: ['4', '10', '50', '99'], ans: 3, fb: 'Los percentiles P₁ a P₉₉ dividen los datos en 100 partes iguales.' }
+        ];
+        let gIdx = 0, gScore = 0, gAnswered = false;
+        function loadGame() {
+            const q = gameData[gIdx]; document.getElementById('gameQ').innerHTML = q.q;
+            const og = document.getElementById('gameOpts'); og.innerHTML = ''; gAnswered = false;
+            q.opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'opt-btn'; b.innerHTML = o; b.onclick = () => checkGame(i, b); og.appendChild(b); });
+            document.getElementById('gameFb').className = 'feedback'; document.getElementById('gameFb').innerHTML = '';
+            document.getElementById('gameNext').style.display = 'none';
+            document.getElementById('gameScore').textContent = 'Pregunta ' + (gIdx + 1) + ' de ' + gameData.length;
+        }
+        function checkGame(i, btn) {
+            if (gAnswered) return; gAnswered = true;
+            const q = gameData[gIdx]; const btns = document.querySelectorAll('#gameOpts .opt-btn'); btns.forEach(b => b.style.pointerEvents = 'none');
+            if (i === q.ans) { btn.classList.add('correct'); gScore++; document.getElementById('gameFb').className = 'feedback ok'; document.getElementById('gameFb').innerHTML = '¡Correcto! ' + q.fb; }
+            else { btn.classList.add('wrong'); btns[q.ans].classList.add('correct'); document.getElementById('gameFb').className = 'feedback err'; document.getElementById('gameFb').innerHTML = 'Incorrecto. ' + q.fb; }
+            document.getElementById('gameNext').style.display = 'inline-block';
+        }
+        function nextGame() { gIdx++; if (gIdx >= gameData.length) { document.getElementById('gameQ').innerHTML = '🎉 ¡Juego completado! Aciertos: ' + gScore + '/' + gameData.length; document.getElementById('gameOpts').innerHTML = ''; document.getElementById('gameFb').className = 'feedback'; document.getElementById('gameNext').style.display = 'none'; document.getElementById('gameScore').textContent = 'Finalizado'; return; } loadGame(); }
+        loadGame();
+
+        // ── PRACTICE: APLICACIÓN ──
+        // Table: [15-20) fi=4 Fi=4, [20-25) fi=9 Fi=13, [25-30) fi=12 Fi=25, [30-35) fi=7 Fi=32, [35-40) fi=3 Fi=35, N=35, A=5
+        const practData = [
+            { q: '¿Cuál es Q₁? (Posición = ' + F('35', '4') + ' = 8.75, intervalo [20–25), Fᵢ₋₁=4)', opts: ['20.00', '22.64', '25.00', '27.50'], ans: 1, fb: '<span style="font-size:.82rem">Q₁ = 20 + ' + F('8.75−4', '9') + '·5 = 20 + 2.64 ≈ 22.64</span>' },
+            { q: '¿Cuál es D₇? (Posición = ' + F('7·35', '10') + ' = 24.5, intervalo [25–30), Fᵢ₋₁=13)', opts: ['25.00', '27.50', '29.79', '30.00'], ans: 2, fb: '<span style="font-size:.82rem">D₇ = 25 + ' + F('24.5−13', '12') + '·5 = 25 + 4.79 ≈ 29.79</span>' },
+            { q: '¿Cuál es P₄₀? (Posición = ' + F('40·35', '100') + ' = 14, intervalo [25–30), Fᵢ₋₁=13)', opts: ['25.00', '25.42', '27.50', '30.00'], ans: 1, fb: '<span style="font-size:.82rem">P₄₀ = 25 + ' + F('14−13', '12') + '·5 = 25 + 0.42 ≈ 25.42</span>' },
+            { q: 'Si un estudiante está en P₉₀, ¿qué significa?', opts: ['Reprobó el 90% del curso', 'Superó al 90% de estudiantes', 'Su nota es 90', 'Faltó al 90% de clases'], ans: 1, fb: 'Estar en el percentil 90 significa que el 90% de los datos (estudiantes) está por debajo de su valor.' }
+        ];
+        let pIdx = 0, pScore = 0, pAnswered = false;
+        function loadPract() {
+            const q = practData[pIdx]; document.getElementById('practQ').innerHTML = q.q;
+            const og = document.getElementById('practOpts'); og.innerHTML = ''; pAnswered = false;
+            q.opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'opt-btn'; b.innerHTML = o; b.onclick = () => checkPract(i, b); og.appendChild(b); });
+            document.getElementById('practFb').className = 'feedback'; document.getElementById('practFb').innerHTML = '';
+            document.getElementById('practNext').style.display = 'none';
+            document.getElementById('practScore').textContent = 'Pregunta ' + (pIdx + 1) + ' de ' + practData.length;
+        }
+        function checkPract(i, btn) {
+            if (pAnswered) return; pAnswered = true;
+            const q = practData[pIdx]; const btns = document.querySelectorAll('#practOpts .opt-btn'); btns.forEach(b => b.style.pointerEvents = 'none');
+            if (i === q.ans) { btn.classList.add('correct'); pScore++; document.getElementById('practFb').className = 'feedback ok'; document.getElementById('practFb').innerHTML = '¡Correcto! ' + q.fb; }
+            else { btn.classList.add('wrong'); btns[q.ans].classList.add('correct'); document.getElementById('practFb').className = 'feedback err'; document.getElementById('practFb').innerHTML = 'Incorrecto. ' + q.fb; }
+            document.getElementById('practNext').style.display = 'inline-block';
+        }
+        function nextPract() { pIdx++; if (pIdx >= practData.length) { document.getElementById('practQ').innerHTML = '🎉 ¡Ejercicio completado! Aciertos: ' + pScore + '/' + practData.length; document.getElementById('practOpts').innerHTML = ''; document.getElementById('practFb').className = 'feedback'; document.getElementById('practNext').style.display = 'none'; document.getElementById('practScore').textContent = 'Finalizado'; return; } loadPract(); }
+        loadPract();
+
+        update();
+    </script>
+</body>
+
+</html>
